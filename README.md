@@ -1,0 +1,2 @@
+# ludoAPI
+Ludopedia - API
