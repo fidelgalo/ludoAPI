@@ -1,0 +1,8 @@
+/* Apenas disposição funcional dos resultados; sem cores ou estilos de texto. */
+.comparison { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.comparison section { min-width: 0; max-height: 65vh; overflow: auto; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+label { display: block; }
+textarea { width: 95%; }
+#generatedImage { display: block; max-width: 100%; }
+#fields { white-space: pre-wrap; overflow-wrap: anywhere; }

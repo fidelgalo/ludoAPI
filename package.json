@@ -1,0 +1,13 @@
+{
+  "name": "ludoapi-laboratorio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check.mjs",
+    "start": "node scripts/preview.mjs",
+    "password": "node scripts/password.mjs"
+  }
+}
