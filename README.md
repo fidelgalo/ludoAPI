@@ -8,7 +8,7 @@ Implementação publicada em https://ludoapi-galodoido.vercel.app, com página d
 
 As oito configurações de produção foram cadastradas no Vercel. O login de administrador e a sincronização foram confirmados na aplicação publicada, e as 19 operações GET retornaram HTTP 200 em testes com a API real. Foram conferidos 131 itens na coleção, 8 partidas, os dois modos de apresentação e a decodificação de uma imagem gerada de 1080 × 360 pixels. Isso valida as consultas usadas nos testes, sem afirmar cobertura de todas as combinações de filtros.
 
-Os 20 testes automatizados usam respostas simuladas para cobrir também gravações, permissões, conflitos e falhas parciais. Nenhuma gravação ou exclusão de teste foi feita na conta real da Ludopedia. Foi corrigido o tratamento de flags e comentários nulos realmente retornados pela API na preparação de edições da coleção. O repositório GitHub está criado, mas continua vazio porque a conexão disponível recusou a gravação (403); a publicação foi feita diretamente na Vercel, sem atualização automática pelo GitHub ainda.
+Os 20 testes automatizados usam respostas simuladas para cobrir também gravações, permissões, conflitos e falhas parciais. Nenhuma gravação ou exclusão de teste foi feita na conta real da Ludopedia. Foi corrigido o tratamento de flags e comentários nulos realmente retornados pela API na preparação de edições da coleção. O código está versionado em https://github.com/fidelgalo/ludoAPI e conectado ao projeto existente na Vercel. A branch main é a fonte de produção; novos commits nessa branch disparam publicações automáticas.
 
 ## Funcionalidades
 
