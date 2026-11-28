@@ -54,19 +54,27 @@ function collectBody() {
   }
   return value;
 }
-function flatten(value,path='',lines=[]) {
-  if(Array.isArray(value)) {lines.push(`${path||'Resultado'}: ${value.length} item(ns)`);value.forEach((v,i)=>flatten(v,`${path}[${i}]`,lines));}
-  else if(value&&typeof value==='object'){const entries=Object.entries(value);if(!entries.length)lines.push(`${path}: objeto vazio`);for(const [k,v] of entries)flatten(v,path?`${path}.${k}`:k,lines);}
-  else lines.push(`${path||'Resultado'}: ${value===null?'nulo':String(value)}`);
-  return lines;
+const fieldNames={id_jogo:'ID do jogo',nm_jogo:'Nome do jogo',id_usuario:'ID do usuário',nm_usuario:'Nome do usuário',id_partida:'ID da partida',dt_partida:'Data da partida',qt_partidas:'Quantidade de partidas',fl_digital:'Partida digital',descricao:'Descrição',duracao:'Duração',jogadores:'Jogadores',expansoes:'Expansões',jogo:'Jogo',colecao:'Coleção',tags:'Tags',id_usuario_tag:'ID da tag',nm_tag:'Nome da tag',fl_tem:'Tenho',fl_quer:'Quero',fl_teve:'Já tive',fl_jogou:'Já joguei',vl_nota:'Nota',vl_custo:'Custo',comentario:'Comentário',comentario_privado:'Comentário privado',nome:'Nome',fl_vencedor:'Vencedor',vl_pontos:'Pontos',observacao:'Observação',total:'Total',page:'Página',rows:'Itens por página',records:'Registros',conflicts:'Divergências',history:'Histórico'};
+const fieldLabel=key=>fieldNames[key]??key.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
+function renderFields(value,container,title='') {
+  if(value&&typeof value==='object') {
+    const group=document.createElement('section');group.className='data-group';
+    if(title){const heading=document.createElement('h3');heading.textContent=title+(Array.isArray(value)?` (${value.length})`:'');group.append(heading);}
+    const entries=Object.entries(value).filter(([key])=>!['rawText','imagem'].includes(key));
+    if(!entries.length){const empty=document.createElement('p');empty.className='muted';empty.textContent=Array.isArray(value)?'Nenhum item.':'Sem campos adicionais.';group.append(empty);}
+    let list=null;
+    for(const [key,item] of entries) {
+      const label=Array.isArray(value)?`Item ${Number(key)+1}`:fieldLabel(key);
+      if(item&&typeof item==='object'){list=null;renderFields(item,group,label);}
+      else {if(!list){list=document.createElement('dl');list.className='data-list';group.append(list);}const row=document.createElement('div');row.className='data-row';const term=document.createElement('dt'),description=document.createElement('dd');term.textContent=label;description.textContent=item===null||item===''?'Não informado':typeof item==='boolean'?(item?'Sim':'Não'):String(item);row.append(term,description);list.append(row);}
+    }
+    container.append(group);
+  }else {const text=document.createElement('p');text.textContent=value===null?'Não informado':String(value);container.append(text);}
 }
 function present(result) {
   const remote=result.source==='ludopedia'?result:result.remote;
   const data=remote?remote.data:result.data??result;
-  $('jsonTitle').textContent=remote?'Resposta JSON original da Ludopedia':'JSON do banco / aplicativo';
-  $('json').textContent=remote?.rawText??JSON.stringify(data,null,2);
-  const textual=data?.imagem?{...data,imagem:`PNG em Base64 (${data.imagem.length} caracteres); visualização abaixo`}:data;
-  $('fields').textContent=flatten(textual).join('\n');
+  $('fields').replaceChildren();renderFields(data,$('fields'));
   $('responseStatus').textContent=[result.source?`Fonte: ${result.source==='ludopedia'?'Ludopedia':'banco próprio'}`:'',remote?`HTTP Ludopedia: ${remote.status}`:result.status?`Status: ${result.status}`:'',remote?.elapsedMs!==undefined?`Tempo: ${remote.elapsedMs} ms`:'',result.message??result.notice??'',result.conflicts?.length?`${result.conflicts.length} registro(s) com divergências. Consulte o banco.`:'',result.error??''].filter(Boolean).join(' | ');
   const png=data?.imagem;
   $('imageOutput').hidden=true;

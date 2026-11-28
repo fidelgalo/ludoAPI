@@ -5,7 +5,7 @@
 <title>Teste da API Ludopedia</title>
 <link rel="stylesheet" href="/plain.css">
 <body>
-<div>Teste da API Ludopedia</div>
+<header><h1>LudoAPI</h1><p>Consultas e gerenciamento da sua Ludopedia.</p></header>
 <form id="login">
   <label>Acesso <select name="role"><option value="admin">Administrador</option><option value="guest">Convidado (somente leitura)</option></select></label>
   <label>Nick <input name="nick" autocomplete="username" required maxlength="60"></label>
@@ -32,11 +32,8 @@
   </form>
   <button id="inspectDatabase" type="button">Ver banco, divergências e histórico</button>
   <div id="responseStatus" role="status" aria-live="polite"></div>
-  <div class="comparison">
-    <section><div id="jsonTitle">Resposta JSON original</div><pre id="json" tabindex="0"></pre></section>
-    <section><div>Campos identificados em texto simples</div><div id="fields" tabindex="0"></div></section>
-  </div>
-  <div id="imageOutput" hidden><div>Imagem gerada pela Ludopedia</div><img id="generatedImage" alt="Imagem gerada com as capas dos jogos selecionados"><a id="downloadImage" download="capas-ludopedia.png">Baixar PNG</a></div>
+  <section class="results" aria-labelledby="resultsTitle"><h2 id="resultsTitle">Resultado</h2><div id="fields" tabindex="0"><p class="muted">Execute uma consulta para visualizar os campos.</p></div></section>
+  <section id="imageOutput" hidden><h2>Imagem gerada pela Ludopedia</h2><img id="generatedImage" alt="Imagem gerada com as capas dos jogos selecionados"><a id="downloadImage" download="capas-ludopedia.png">Baixar PNG</a></section>
 </main>
 <script type="module" src="/app.js"></script>
 </body>
