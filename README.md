@@ -1,12 +1,12 @@
 # Laboratório LudoAPI
 
-Aplicativo web para testar a API Ludopedia sem estilos visuais personalizados. Código no GitHub, execução na Vercel e persistência no Supabase. O uso normal exige somente acessar a URL e entrar: nenhum servidor, banco ou arquivo precisa ser mantido no computador/celular do usuário.
+Aplicativo web para testar a API Ludopedia com formatação discreta e campos identificados. Código no GitHub, execução na Vercel e persistência no Supabase. O uso normal exige somente acessar a URL e entrar: nenhum servidor, banco ou arquivo precisa ser mantido no computador/celular do usuário.
 
 ## Estado desta entrega
 
 Implementação publicada em https://ludoapi-galodoido.vercel.app, com página de login verificada no navegador. O projeto Supabase `LudoAPI` está provisionado na região de São Paulo; a migração foi aplicada e as funções de leitura, gravação com controle de revisão e limitação de login foram verificadas no banco real. As funções só permitem execução pela role do servidor.
 
-As oito configurações de produção foram cadastradas no Vercel. O login de administrador e a sincronização foram confirmados na aplicação publicada, e as 19 operações GET retornaram HTTP 200 em testes com a API real. Foram conferidos 131 itens na coleção, 8 partidas, os dois modos de apresentação e a decodificação de uma imagem gerada de 1080 × 360 pixels. Isso valida as consultas usadas nos testes, sem afirmar cobertura de todas as combinações de filtros.
+As oito configurações de produção foram cadastradas no Vercel. O login de administrador e a sincronização foram confirmados na aplicação publicada, e as 19 operações GET retornaram HTTP 200 em testes com a API real. Foram conferidos 131 itens na coleção, 8 partidas, a apresentação dos dados e a decodificação de uma imagem gerada de 1080 × 360 pixels. Isso valida as consultas usadas nos testes, sem afirmar cobertura de todas as combinações de filtros.
 
 Os 20 testes automatizados usam respostas simuladas para cobrir também gravações, permissões, conflitos e falhas parciais. Nenhuma gravação ou exclusão de teste foi feita na conta real da Ludopedia. Foi corrigido o tratamento de flags e comentários nulos realmente retornados pela API na preparação de edições da coleção. O código está versionado em https://github.com/fidelgalo/ludoAPI e conectado ao projeto existente na Vercel. A branch main é a fonte de produção; novos commits nessa branch disparam publicações automáticas.
 
@@ -15,8 +15,8 @@ Os 20 testes automatizados usam respostas simuladas para cobrir também gravaç�
 - As 24 operações documentadas de Jogos, Usuários, Coleção, Partidas e Extra, incluindo séries, lançamentos, mecânicas e categorias. Nenhum endpoint de loja, produtos ou pedidos é permitido.
 - Todos os parâmetros formalmente documentados dessas operações, com validação no servidor.
 - Administrador com nick/senha e acesso a consultas e alterações. Convidados com nick informado e senha genérica, limitados a leitura pelo servidor. O nick do convidado não é verificado na Ludopedia e não pode coincidir com o administrador.
-- Consulta à Ludopedia ou ao banco próprio. Resultados em duas colunas lado a lado: corpo original recebido da API e campos identificados. Quando a fonte é o banco, o JSON é identificado como JSON do banco, sem alegar que veio da API.
-- Visualização e download do PNG gerado por Extra. O único CSS dispõe as colunas e impede transbordamento; não define cores ou estilos de texto.
+- Consulta à Ludopedia ou ao banco próprio. Resultados organizados em campos identificados e grupos, sem painel de resposta JSON.
+- Visualização e download do PNG gerado por Extra. Fonte de sistema, fundo neutro, cores discretas e espaçamento adaptado a telas menores.
 - Formulários para escrita, editor JSON opcional e escolha explícita do destino: Ludopedia, banco próprio ou ambos.
 - Sincronização iniciada em cada login e executada em etapas, com progresso e retomada. Atualiza todas as listas da coleção, tags, partidas, identidade do proprietário e fichas dos jogos vinculados. Outros dados de referência só são consultados quando pesquisados.
 - Alterações locais preservadas em camada separada. O banco mantém a cópia remota, os campos modificados localmente e sua base de comparação. Divergências ficam disponíveis em “Ver banco, divergências e histórico”.
