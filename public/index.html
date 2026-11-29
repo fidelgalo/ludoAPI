@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="/plain.css">
 <body>
 <header><h1>LudoAPI</h1><p>Consultas e gerenciamento da sua Ludopedia.</p></header>
-<form id="login">
+<form id="login" method="post" action="/api/login">
   <label>Acesso <select name="role"><option value="admin">Administrador</option><option value="guest">Convidado (somente leitura)</option></select></label>
   <label>Nick <input name="nick" autocomplete="username" required maxlength="60"></label>
   <label>Senha <input name="password" type="password" autocomplete="current-password" required></label>
